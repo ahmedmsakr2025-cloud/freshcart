@@ -1,0 +1,34 @@
+registry: 675088681782.dkr.ecr.us-east-1.amazonaws.com
+
+api:
+  replicas: 1
+  image: freshcart/api
+  tag: "1.0.0"
+  port: 8000
+  serviceAccount: freshcart-api
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 192Mi
+
+web:
+  replicas: 1
+  image: freshcart/web
+  tag: "1.0.0"
+  port: 8080
+  serviceAccount: freshcart-web
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 96Mi
+
+database:
+  host: postgres-headless.freshcart.svc.cluster.local
+  port: "5432"
+  secretName: postgres-secret
