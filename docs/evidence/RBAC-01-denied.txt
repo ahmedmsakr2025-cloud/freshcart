@@ -1,0 +1,19 @@
+=== DEVELOPER (group: freshcart-developers) ===
+Allowed - get pods (freshcart): yes
+Allowed - exec pods (freshcart): no
+DENIED 1 - get secrets (freshcart): no
+DENIED 2 - delete deployments (freshcart): no
+DENIED 3 - get nodes (cluster): no
+
+=== AUDITOR (group: freshcart-auditors) ===
+Allowed - get nodes: yes
+Allowed - get pods (freshcart): yes
+DENIED 1 - get secrets (freshcart): no
+DENIED 2 - create pods (freshcart): no
+DENIED 3 - delete pods (freshcart): no
+
+=== DEPLOYER (SA: system:serviceaccount:freshcart:deployer) ===
+Allowed - create deployments (freshcart): yes
+DENIED 1 - get nodes (cluster): no
+DENIED 2 - create namespaces (cluster): no
+DENIED 3 - get pods (platform): no

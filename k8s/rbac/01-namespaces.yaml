@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: freshcart
+  labels:
+    app.kubernetes.io/part-of: freshcart
+    environment: prod
+    tier: application
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  labels:
+    app.kubernetes.io/part-of: freshcart
+    environment: prod
+    tier: platform
