@@ -7,6 +7,8 @@ metadata:
     app: freshcart-api
 spec:
   replicas: {{ .Values.api.replicas }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: freshcart-api
@@ -31,6 +33,22 @@ spec:
                 name: freshcart-config
             - secretRef:
                 name: {{ .Values.database.secretName }}
+          env:
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_DB
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_PASSWORD
           resources:
             {{- toYaml .Values.api.resources | nindent 12 }}
           livenessProbe:

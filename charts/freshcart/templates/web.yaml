@@ -7,6 +7,10 @@ metadata:
     app: freshcart-web
 spec:
   replicas: {{ .Values.web.replicas }}
+  strategy:
+    type: Recreate
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: freshcart-web
