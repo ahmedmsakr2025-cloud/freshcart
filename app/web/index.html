@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FreshCart</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+    button { background: #2f8f4e; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>FreshCart</h1>
+  <p id="banner">Loading...</p>
+  <h2>Products</h2>
+  <div id="products"></div>
+  <h2>Orders</h2>
+  <pre id="orders">Loading...</pre>
+  <script>
+    async function load() {
+      const info = await fetch('/api/info').then(r => r.json());
+      document.getElementById('banner').textContent = `${info.welcome_message} (v${info.app_version} • Pod: ${info.pod_name})`;
+      const products = await fetch('/api/products').then(r => r.json());
+      document.getElementById('products').innerHTML = products.map(p =>
+        `<div class="card"><span><b>${p.name}</b> — $${p.price}</span><button onclick="order(${p.id})">Order</button></div>`
+      ).join('');
+      const orders = await fetch('/api/orders').then(r => r.json());
+      document.getElementById('orders').textContent = JSON.stringify(orders, null, 2);
+    }
+    async function order(productId) {
+      await fetch('/api/orders', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ product_id: productId, quantity: 1 }) });
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>
