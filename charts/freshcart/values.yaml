@@ -50,30 +50,34 @@ networkPolicy:
   enabled: true
 
 batch:
-enabled: true
-nodeSelectorKey: workload
-nodeSelectorValue: batch
-migrate:
-backoffLimit: 3
-ttlSecondsAfterFinished: 300
-command: ["sh", "-c", "echo 'Running idempotent schema migration'; pg_isready -h ${DB_HOST} -p ${DB_PORT} || true"]
-report:
-schedule: "*/5 * * * *"
-concurrencyPolicy: Forbid
-successfulJobsHistoryLimit: 3
-failedJobsHistoryLimit: 3
-command: ["sh", "-c", "echo 'Recording report_runs entry against ${DB_HOST}:${DB_PORT}'"]
-backup:
-schedule: "0 1 * * *"
-concurrencyPolicy: Forbid
-successfulJobsHistoryLimit: 3
-failedJobsHistoryLimit: 3
-pvcName: backup-data
-storageSize: 2Gi
-storageClassName: gp3-encrypted
-retentionDays: 7
-toolsImage: freshcart/tools:1.0.0
-command: ["sh", "-c", "mkdir -p /backups && pg_dump -h ${DB_HOST} -p ${DB_PORT} -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" | gzip > /backups/freshcart-$(date +%F-%H%M).sql.gz && find /backups -type f -mtime +7 -delete"]
+  enabled: true
+  nodeSelectorKey: workload
+  nodeSelectorValue: batch
+  migrate:
+    backoffLimit: 3
+    ttlSecondsAfterFinished: 300
+    command: ["sh", "-c", "echo 'Running idempotent schema migration'; pg_isready -h ${DB_HOST} -p ${DB_PORT} || true"]
+  report:
+    schedule: "*/5 * * * *"
+    concurrencyPolicy: Forbid
+    successfulJobsHistoryLimit: 3
+    failedJobsHistoryLimit: 3
+    command: ["sh", "-c", "echo 'Recording report_runs entry against ${DB_HOST}:${DB_PORT}'"]
+  backup:
+    schedule: "0 1 * * *"
+    concurrencyPolicy: Forbid
+    successfulJobsHistoryLimit: 3
+    failedJobsHistoryLimit: 3
+    pvcName: backup-data
+    storageSize: 2Gi
+    storageClassName: gp3-encrypted
+    retentionDays: 7
+    toolsImage: freshcart/tools:1.0.0
+    command: ["sh", "-c", "mkdir -p /backups && pg_dump -h ${DB_HOST} -p ${DB_PORT} -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" | gzip > /backups/freshcart-$(date +%F-%H%M).sql.gz && find /backups -type f -mtime +7 -delete"]
+  failureDrill:
+    enabled: false
+    backoffLimit: 1
+    command: ["sh", "-c", "echo 'Simulating batch failure exit 1'; exit 1"]
 
 daemonSet:
   enabled: true
@@ -94,3 +98,15 @@ daemonSet:
 platformNetworkPolicy:
   enabled: true
   namespace: platform
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 60
+  scaleDownStabilizationSeconds: 300
+  scaleDownPodsPerMinute: 1
+
+vpa:
+  enabled: true
+  updateMode: "Off"

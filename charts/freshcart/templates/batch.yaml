@@ -1,4 +1,4 @@
-{{- if .Values.batch.enabled }}
+{{- if (dig "batch" "enabled" false .Values.AsMap) }}
 apiVersion: batch/v1
 kind: Job
 metadata:
