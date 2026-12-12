@@ -110,3 +110,11 @@ hpa:
 vpa:
   enabled: true
   updateMode: "Off"
+pdb:
+  enabled: true
+  apiMinAvailable: 1
+  webMinAvailable: 1
+
+lifecycle:
+  terminationGracePeriodSeconds: 30
+  preStopSleepSeconds: 5

@@ -19,6 +19,7 @@ spec:
     spec:
       serviceAccountName: {{ .Values.api.serviceAccount }}
       automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ dig "lifecycle" "terminationGracePeriodSeconds" 30 .Values.AsMap }}
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -63,6 +64,10 @@ spec:
               port: {{ .Values.api.port }}
             initialDelaySeconds: 5
             periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep {{ dig "lifecycle" "preStopSleepSeconds" 5 .Values.AsMap }}"]
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

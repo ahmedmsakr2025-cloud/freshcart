@@ -1,0 +1,23 @@
+{{- if (dig "pdb" "enabled" false .Values.AsMap) }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: freshcart-api-pdb
+  namespace: {{ .Release.Namespace }}
+spec:
+  minAvailable: {{ .Values.pdb.apiMinAvailable }}
+  selector:
+    matchLabels:
+      app: freshcart-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: freshcart-web-pdb
+  namespace: {{ .Release.Namespace }}
+spec:
+  minAvailable: {{ .Values.pdb.webMinAvailable }}
+  selector:
+    matchLabels:
+      app: freshcart-web
+{{- end }}
