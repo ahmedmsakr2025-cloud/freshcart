@@ -1,0 +1,213 @@
+{{- if .Values.batch.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: {{ .Values.batch.migrate.backoffLimit }}
+  ttlSecondsAfterFinished: {{ .Values.batch.migrate.ttlSecondsAfterFinished }}
+  template:
+    metadata:
+      labels:
+        app: freshcart-migrate
+    spec:
+      serviceAccountName: migrate
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      tolerations:
+        - key: {{ .Values.batch.nodeSelectorKey }}
+          operator: Equal
+          value: {{ .Values.batch.nodeSelectorValue }}
+          effect: NoSchedule
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: {{ .Values.batch.nodeSelectorKey }}
+                    operator: In
+                    values:
+                      - {{ .Values.batch.nodeSelectorValue }}
+      containers:
+        - name: migrate
+          image: {{ .Values.registry }}/{{ .Values.api.image }}:{{ .Values.api.tag }}
+          command:
+            {{- toYaml .Values.batch.migrate.command | nindent 16 }}
+          envFrom:
+            - configMapRef:
+                name: freshcart-config
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.database.secretName }}
+                  key: POSTGRES_PASSWORD
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: report
+  namespace: {{ .Release.Namespace }}
+spec:
+  schedule: {{ .Values.batch.report.schedule | quote }}
+  concurrencyPolicy: {{ .Values.batch.report.concurrencyPolicy }}
+  successfulJobsHistoryLimit: {{ .Values.batch.report.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ .Values.batch.report.failedJobsHistoryLimit }}
+  jobTemplate:
+    metadata:
+      labels:
+        app: freshcart-report
+    spec:
+      template:
+        metadata:
+          labels:
+            app: freshcart-report
+        spec:
+          serviceAccountName: report
+          automountServiceAccountToken: false
+          restartPolicy: OnFailure
+          tolerations:
+            - key: {{ .Values.batch.nodeSelectorKey }}
+              operator: Equal
+              value: {{ .Values.batch.nodeSelectorValue }}
+              effect: NoSchedule
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: {{ .Values.batch.nodeSelectorKey }}
+                        operator: In
+                        values:
+                          - {{ .Values.batch.nodeSelectorValue }}
+          containers:
+            - name: report
+              image: {{ .Values.registry }}/{{ .Values.api.image }}:{{ .Values.api.tag }}
+              command:
+                {{- toYaml .Values.batch.report.command | nindent 20 }}
+              envFrom:
+                - configMapRef:
+                    name: freshcart-config
+              env:
+                - name: POSTGRES_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.database.secretName }}
+                      key: POSTGRES_DB
+                - name: POSTGRES_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.database.secretName }}
+                      key: POSTGRES_USER
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup
+  namespace: {{ .Release.Namespace }}
+spec:
+  schedule: {{ .Values.batch.backup.schedule | quote }}
+  concurrencyPolicy: {{ .Values.batch.backup.concurrencyPolicy }}
+  successfulJobsHistoryLimit: {{ .Values.batch.backup.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ .Values.batch.backup.failedJobsHistoryLimit }}
+  jobTemplate:
+    metadata:
+      labels:
+        app: freshcart-backup
+    spec:
+      template:
+        metadata:
+          labels:
+            app: freshcart-backup
+        spec:
+          serviceAccountName: backup
+          automountServiceAccountToken: false
+          restartPolicy: OnFailure
+          tolerations:
+            - key: {{ .Values.batch.nodeSelectorKey }}
+              operator: Equal
+              value: {{ .Values.batch.nodeSelectorValue }}
+              effect: NoSchedule
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: {{ .Values.batch.nodeSelectorKey }}
+                        operator: In
+                        values:
+                          - {{ .Values.batch.nodeSelectorValue }}
+          containers:
+            - name: backup
+              image: {{ .Values.registry }}/freshcart/postgres:16-alpine
+              command:
+                {{- toYaml .Values.batch.backup.command | nindent 20 }}
+              envFrom:
+                - configMapRef:
+                    name: freshcart-config
+              env:
+                - name: POSTGRES_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.database.secretName }}
+                      key: POSTGRES_DB
+                - name: POSTGRES_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.database.secretName }}
+                      key: POSTGRES_USER
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.database.secretName }}
+                      key: POSTGRES_PASSWORD
+              volumeMounts:
+                - name: backup-vol
+                  mountPath: /backups
+          volumes:
+            - name: backup-vol
+              persistentVolumeClaim:
+                claimName: {{ .Values.batch.backup.pvcName }}
+{{- if .Values.batch.failureDrill.enabled }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: batch-failure-drill
+  namespace: {{ .Release.Namespace }}
+spec:
+  backoffLimit: {{ .Values.batch.failureDrill.backoffLimit }}
+  template:
+    metadata:
+      labels:
+        app: freshcart-failure-drill
+    spec:
+      serviceAccountName: report
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      tolerations:
+        - key: {{ .Values.batch.nodeSelectorKey }}
+          operator: Equal
+          value: {{ .Values.batch.nodeSelectorValue }}
+          effect: NoSchedule
+      containers:
+        - name: drill
+          image: {{ .Values.registry }}/{{ .Values.batch.backup.toolsImage }}
+          command:
+            {{- toYaml .Values.batch.failureDrill.command | nindent 16 }}
+{{- end }}
+{{- end }}

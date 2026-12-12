@@ -1,0 +1,27 @@
+{{- if .Values.platformNetworkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-platform
+  namespace: {{ .Values.platformNetworkPolicy.namespace }}
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-node-agent
+  namespace: {{ .Values.platformNetworkPolicy.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ .Values.daemonSet.name }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress: []
+  egress: []
+{{- end }}

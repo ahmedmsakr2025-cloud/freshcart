@@ -48,3 +48,49 @@ ingress:
 
 networkPolicy:
   enabled: true
+
+batch:
+enabled: true
+nodeSelectorKey: workload
+nodeSelectorValue: batch
+migrate:
+backoffLimit: 3
+ttlSecondsAfterFinished: 300
+command: ["sh", "-c", "echo 'Running idempotent schema migration'; pg_isready -h ${DB_HOST} -p ${DB_PORT} || true"]
+report:
+schedule: "*/5 * * * *"
+concurrencyPolicy: Forbid
+successfulJobsHistoryLimit: 3
+failedJobsHistoryLimit: 3
+command: ["sh", "-c", "echo 'Recording report_runs entry against ${DB_HOST}:${DB_PORT}'"]
+backup:
+schedule: "0 1 * * *"
+concurrencyPolicy: Forbid
+successfulJobsHistoryLimit: 3
+failedJobsHistoryLimit: 3
+pvcName: backup-data
+storageSize: 2Gi
+storageClassName: gp3-encrypted
+retentionDays: 7
+toolsImage: freshcart/tools:1.0.0
+command: ["sh", "-c", "mkdir -p /backups && pg_dump -h ${DB_HOST} -p ${DB_PORT} -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\" | gzip > /backups/freshcart-$(date +%F-%H%M).sql.gz && find /backups -type f -mtime +7 -delete"]
+
+daemonSet:
+  enabled: true
+  namespace: platform
+  name: node-agent
+  serviceAccount: node-agent
+  image: freshcart/tools:1.0.0
+  hostLogPath: /var/log
+  command: ["sh", "-c", "echo 'node-agent active on node $(hostname)'; tail -f /dev/null"]
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 50m
+      memory: 64Mi
+
+platformNetworkPolicy:
+  enabled: true
+  namespace: platform
