@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreshCart on EKS — Final Capstone Guide (Gp-V5 — 13/13 Complete)</title>
+<title>FreshCart on EKS — Progress &amp; Restructured Project Guide (Gp-V5)</title>
 <style>
-:root{--bg:#f1f5f3;--card:#fff;--ink:#12302b;--mute:#5a7570;--line:#d3dfdb;--leaf:#2f8f4e;--blue:#2b5fa8;--soft:#e4eee9;--green-bg:#dcfce7;--green-ink:#14532d}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1f1c;--card:#16302b;--ink:#e6f1ee;--mute:#9bb5af;--line:#2c4a44;--leaf:#5cc27c;--blue:#7fa8e6;--soft:#1d3b35;--green-bg:#143824;--green-ink:#86efac}}
+:root{--bg:#f1f5f3;--card:#fff;--ink:#12302b;--mute:#5a7570;--line:#d3dfdb;--leaf:#2f8f4e;--blue:#2b5fa8;--soft:#e4eee9;--amber:#d97706;--amber-bg:#fef3c7;--red:#dc2626;--red-bg:#fee2e2;--green-bg:#dcfce7;--green-ink:#14532d}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1f1c;--card:#16302b;--ink:#e6f1ee;--mute:#9bb5af;--line:#2c4a44;--leaf:#5cc27c;--blue:#7fa8e6;--soft:#1d3b35;--amber:#f59e0b;--amber-bg:#3b2d12;--red:#f87171;--red-bg:#3b1818;--green-bg:#143824;--green-ink:#86efac}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
 header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .head-row{max-width:960px;margin:0 auto}
 .bar{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--leaf),#38a169);transition:width .3s}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),#38a169);transition:width .3s}
 header b{font-size:15px}header span{float:right;font-size:14px;color:var(--mute);font-weight:600}
 main{max-width:960px;margin:0 auto;padding:18px 14px 70px}
 h1{font-size:clamp(24px,4.5vw,36px);line-height:1.2;margin:6px 0 8px}
@@ -23,94 +23,316 @@ h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;flex-wrap:wrap;
 .pic svg{display:block;width:100%;min-width:720px;height:auto}
 .grid-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
 .kpi{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.kpi .val{font-size:22px;font-weight:800;line-height:1.2;color:var(--ink)}
+.kpi .val{font-size:24px;font-weight:800;line-height:1.2;color:var(--ink)}
 .kpi .lbl{font-size:13px;color:var(--mute);margin-top:2px}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.box.done-box{border-left:4px solid var(--leaf)}
+.box.bonus-box{border-left:4px solid var(--blue)}
+.box ul{margin:6px 0 0;padding-inline-start:18px;font-size:14.5px}
+.box li{margin:4px 0}
 .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;vertical-align:middle}
 .b-done{background:var(--green-bg);color:var(--green-ink)}
+.b-next{background:#dbeafe;color:#1e40af}
 .num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:700;font-size:15px;flex:0 0 auto}
 @media (prefers-color-scheme:dark){.num{color:#0e1f1c}}
-.st{border-top:1px solid var(--line);padding:7px 0}.st:first-of-type{border-top:0}
-label{display:flex;gap:10px;align-items:flex-start;padding:4px;cursor:pointer}
+.goal{margin:2px 0 10px;color:var(--mute);font-size:15px}
+.subhead{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:14px 0 4px;padding-bottom:4px;border-bottom:1px dashed var(--line)}
+.subhead.done-h{color:var(--leaf)}
+.subhead.todo-h{color:var(--blue)}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer}
+.st{border-top:1px solid var(--line)}.st:first-of-type{border-top:0}
+.st.hidden,.phase-card.hidden{display:none}
+details{margin:0 0 8px 34px}summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:600}
+.how{background:var(--soft);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:14px}.how p{margin:6px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:6px 0;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre}
 input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--leaf);flex:0 0 auto}
-label.done span.txt{opacity:.65;text-decoration:line-through}
-code{background:var(--soft);padding:1px 6px;border-radius:5px;font:13px ui-monospace,Menlo,Consolas,monospace}
+label.done span.txt{opacity:.6;text-decoration:line-through}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font:13px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;align-items:center}
+button{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--leaf)}
+button.active{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 table.roadmap{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 table.roadmap th,table.roadmap td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 table.roadmap th{color:var(--mute);font-size:12.5px;text-transform:uppercase}
+.pill-tool{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:2px 3px 2px 0;font-size:12px;font-weight:600}
+body.present-mode main{max-width:1020px}
+body.present-mode .slide-item{display:none}
+body.present-mode .slide-item.active-slide{display:block}
+.slide-nav{display:none;align-items:center;gap:8px;margin-left:auto}
+body.present-mode .slide-nav{display:flex}
 </style>
 </head>
 <body>
 <header>
   <div class="head-row">
-    <b>FreshCart on EKS — Final Capstone Guide (Gp-V5)</b><span id="pct">13 / 13 (100%)</span>
-    <div class="bar"><i id="fill" style="width:100%"></i></div>
+    <b>FreshCart on EKS — Live Progress</b><span id="pct">0 / 0 (0%)</span>
+    <div class="bar"><i id="fill"></i></div>
   </div>
 </header>
 <main>
-<h1>FreshCart on EKS: Final Capstone Guide (Gp-V5)</h1>
-<p class="mute">Completed all <b>13 Phases</b> on <code>main</code> (<code>origin/main</code>), with <code>helm lint</code> passing (0 chart failures), full-history <code>gitleaks</code> passing, and runbooks in <code>docs/</code>.</p>
+<h1>FreshCart on EKS: Progress &amp; Restructured Guide</h1>
+<p class="mute">Complete 13-Phase DevOps &amp; Kubernetes Production Blueprint (<code>github.com/ahmedmsakr2025-cloud/freshcart</code> &bull; <code>HEAD: 7f729c1</code> on <code>main</code>) — matching <code>gp2-v4.html</code> with visual scenario diagrams at every phase, clear separation between what is <b>done till now</b> and what is <b>going to be done</b>, expandable CLI commands &amp; YAML, and interactive Presentation Mode. Progress auto-saves in your browser.</p>
 
-<section class="card">
-  <h2>Capstone Completion Summary <span class="badge b-done">13 / 13 Complete (100%)</span></h2>
+<div class="controls" id="toolbar">
+  <button type="button" class="active" data-filter="all">All Phases (1–13)</button>
+  <button type="button" data-filter="done">Done Steps Only</button>
+  <button type="button" data-filter="todo">Pending Live Drills / Demo</button>
+  <button type="button" id="toggleDetails">Expand All How-Tos</button>
+  <button type="button" id="togglePresent" style="border-color:var(--blue);color:var(--blue)">&#9654; Presentation Mode (Slides)</button>
+  <div class="slide-nav" id="slideNav">
+    <button type="button" id="prevSlide">&larr; Prev Slide</button>
+    <span id="slideCounter" style="font-size:13.5px;font-weight:700;color:var(--mute)">Slide 1 / 16</span>
+    <button type="button" id="nextSlide">Next Slide &rarr;</button>
+  </div>
+</div>
+
+<section class="card slide-item active-slide">
+  <h2>Live Progress Summary (Dec 15, 2026) <span class="badge b-done">All 13 Phases Built &amp; Committed on main (7f729c1)</span></h2>
   <div class="grid-kpi">
-    <div class="kpi"><div class="val" id="kpi-done">13 / 13</div><div class="lbl">Phases Completed</div></div>
-    <div class="kpi"><div class="val">7b456c2+</div><div class="lbl">Main Branch State</div></div>
-    <div class="kpi"><div class="val">0 Failed</div><div class="lbl">Helm Chart Lint</div></div>
-    <div class="kpi"><div class="val">0 Leaks</div><div class="lbl">Full-History gitleaks</div></div>
+    <div class="kpi"><div class="val" id="kpi-done">0 / 0</div><div class="lbl">Steps Verified (Auto-Saved)</div></div>
+    <div class="kpi"><div class="val">13 / 13</div><div class="lbl">Phases Committed on GitHub</div></div>
+    <div class="kpi"><div class="val">0 Failed</div><div class="lbl">helm lint &amp; gitleaks (20+ commits)</div></div>
+    <div class="kpi"><div class="val">15 Min</div><div class="lbl">Demo Day Run-of-Show Ready</div></div>
+  </div>
+  <div class="two-col">
+    <div class="box done-box">
+      <b>✓ All Completed Phases Till Now (Phases 1–13 in Repo)</b>
+      <ul>
+        <li><b>Phases 1–6:</b> IAM MFA &amp; contractor denial, S3 native lockfile state, <code>gitleaks</code>, Jenkins, 4 immutable ECR repos, VPC <code>10.0.0.0/16</code> + EKS v1.31 + OIDC/IRSA, RBAC, <code>gp3-encrypted</code> PostgreSQL StatefulSet, and non-root <code>charts/freshcart</code> Helm chart.</li>
+        <li><b>Phases 7–9:</b> ALB Ingress (<code>/</code> &amp; <code>/api</code>), default-deny NetworkPolicies, <code>batch.yaml</code> (<code>migrate</code>, <code>report</code>, <code>backup</code>), <code>node-agent</code> DaemonSet, <code>platform-netpol.yaml</code>, HPA (<code>2..5</code>, verified <code>maxReplicas=12</code>), VPA (<code>Off</code>), and <code>Burstable</code> QoS.</li>
+        <li><b>Phases 10–13:</b> Lifecycle &amp; rollback runbook (<code>1.0.0&rarr;1.1.0&rarr;1.2.0</code>), <code>pdb.yaml</code> + <code>preStop</code> hooks, chaos/restore <code>runbook.md</code>, full-history <code>gitleaks</code> audit, ordered teardown guide, and 15-min Demo Day run-of-show.</li>
+      </ul>
+    </div>
+    <div class="box bonus-box">
+      <b>▶ Live Cluster Execution &amp; Team Training Checklist</b>
+      <ul>
+        <li><b>Teaching Your Team:</b> Click <b>Presentation Mode (Slides)</b> above to step slide-by-slide through the Global Architecture and each of the 13 Phases using Left/Right arrow keys.</li>
+        <li><b>Live Cluster Drills (Optional on Real EKS):</b> Unchecked items in Phases 11–13 represent live cluster execution steps (<code>kubectl drain</code> chaos test, <code>terraform destroy</code>, Cost Explorer screenshot, and delivering the 15-min live demo).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="card">
-  <h2>Master Roadmap Overview (Phases 1–13)</h2>
+<section class="card slide-item">
+  <h2>Master Roadmap Overview (13 Phases)</h2>
   <table class="roadmap">
-    <thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Deliverables</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>Guardrails &amp; CI/CD</td><td><span class="badge b-done">Complete</span></td><td>MFA, contractor denial, S3 lockfile, gitleaks, Jenkins</td></tr>
-      <tr><td>2</td><td>Private ECR &amp; Images</td><td><span class="badge b-done">Complete</span></td><td>4 ECR repos, immutable tags, scan-on-push</td></tr>
-      <tr><td>3</td><td>VPC &amp; EKS Cluster</td><td><span class="badge b-done">Complete</span></td><td>VPC 10.0.0.0/16, EKS 1.31 target, OIDC/IRSA, AL2023 nodes</td></tr>
-      <tr><td>4</td><td>Namespaces &amp; RBAC</td><td><span class="badge b-done">Complete</span></td><td><code>freshcart</code> &amp; <code>platform</code>, Role/ClusterRole, SAs</td></tr>
-      <tr><td>5</td><td>PostgreSQL StatefulSet</td><td><span class="badge b-done">Complete</span></td><td>EBS CSI, <code>gp3-encrypted</code>, <code>postgres-secret</code>, <code>SELECT 1</code></td></tr>
-      <tr><td>6</td><td>Helm Chart &amp; App Tier</td><td><span class="badge b-done">Complete</span></td><td><code>charts/freshcart</code>, non-root USER 10001, probes</td></tr>
-      <tr><td>7</td><td>ALB Ingress &amp; NetPol</td><td><span class="badge b-done">Complete</span></td><td>LBC IRSA, ALB <code>/</code> &amp; <code>/api</code>, default-deny NetPol</td></tr>
-      <tr><td>8</td><td>Batch, DaemonSet &amp; Platform NetPol</td><td><span class="badge b-done">Complete</span></td><td><code>c932d2d</code> — <code>batch.yaml</code>, <code>daemonset.yaml</code>, <code>platform-netpol.yaml</code></td></tr>
-      <tr><td>9</td><td>HPA, Capacity/QoS &amp; VPA</td><td><span class="badge b-done">Complete</span></td><td><code>a6870ea</code> — <code>hpa-vpa.yaml</code>, <code>maxReplicas=12</code>, <code>Burstable</code> QoS</td></tr>
-      <tr><td>10</td><td>Helm Lifecycle &amp; Rollback</td><td><span class="badge b-done">Complete</span></td><td><code>142e366</code> — tag diffs, probes, <code>docs/phase10-lifecycle.md</code></td></tr>
-      <tr><td>11</td><td>Resilience, PDBs &amp; Runbook</td><td><span class="badge b-done">Complete</span></td><td><code>02be5dd</code> — <code>pdb.yaml</code>, <code>preStop</code>, <code>docs/runbook.md</code></td></tr>
-      <tr><td>12</td><td>Audit, History Scan, Teardown &amp; Cost</td><td><span class="badge b-done">Complete</span></td><td><code>7b456c2</code> — docs audit, full-history gitleaks, <code>docs/phase12-audit-teardown.md</code></td></tr>
-      <tr><td>13</td><td>Final Capstone Wrap-Up</td><td><span class="badge b-done">Complete</span></td><td><code>docs/phase13-wrapup.md</code> &amp; final <code>Gp-V5.html</code></td></tr>
-    </tbody>
+    <thead><tr><th>#</th><th>Phase</th><th>Schedule</th><th>Status</th><th>Done / Total</th></tr></thead>
+    <tbody id="roadmap-body"></tbody>
   </table>
+</section>
+
+<section class="card slide-item">
+  <h2>Master Design: Target System Architecture</h2>
+  <div class="pic"><svg viewBox="0 0 920 410" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,Roboto,sans-serif">
+  <rect width="920" height="410" fill="#ffffff"/>
+  <rect x="14" y="10" width="892" height="34" rx="8" fill="#12302b"/>
+  <text x="460" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">FRESHCART TARGET ARCHITECTURE — AWS VPC (10.0.0.0/16) &amp; AMAZON EKS v1.31</text>
+
+  <rect x="14" y="54" width="200" height="342" rx="10" fill="#f0f6fc" stroke="#2b5fa8" stroke-width="2"/>
+  <text x="114" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">CI/CD &amp; Supply Chain</text>
+  <rect x="26" y="88" width="176" height="62" rx="7" fill="#fff" stroke="#2b5fa8"/>
+  <text x="114" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#12302b">Git + gitleaks</text>
+  <text x="114" y="127" text-anchor="middle" font-size="10.5" fill="#5a7570">Pre-commit &amp; --log-opts=--all</text>
+  <text x="114" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2f8f4e">0 secrets leaked</text>
+
+  <rect x="26" y="160" width="176" height="68" rx="7" fill="#fff" stroke="#2b5fa8"/>
+  <text x="114" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#12302b">Jenkins + Terraform</text>
+  <text x="114" y="199" text-anchor="middle" font-size="10.5" fill="#5a7570">S3 backend (use_lockfile=true)</text>
+  <text x="114" y="215" text-anchor="middle" font-size="10.5" fill="#5a7570">Helm v3 lint &amp; deploy</text>
+
+  <rect x="26" y="238" width="176" height="146" rx="7" fill="#fff" stroke="#2b5fa8"/>
+  <text x="114" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#12302b">Private Amazon ECR</text>
+  <text x="114" y="279" text-anchor="middle" font-size="10.5" fill="#12302b">&bull; freshcart/api (1.0.0–1.2.0)</text>
+  <text x="114" y="297" text-anchor="middle" font-size="10.5" fill="#12302b">&bull; freshcart/web (1.0.0)</text>
+  <text x="114" y="315" text-anchor="middle" font-size="10.5" fill="#12302b">&bull; freshcart/postgres (16-alpine)</text>
+  <text x="114" y="333" text-anchor="middle" font-size="10.5" fill="#12302b">&bull; freshcart/tools (1.0.0)</text>
+  <text x="114" y="362" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2f8f4e">IMMUTABLE + Scan-on-Push</text>
+
+  <line x1="214" y1="305" x2="240" y2="305" stroke="#2b5fa8" stroke-width="2.5"/>
+  <polygon points="240,300 250,305 240,310" fill="#2b5fa8"/>
+
+  <rect x="252" y="54" width="654" height="342" rx="12" fill="#e4eee9" stroke="#2f8f4e" stroke-width="2.5"/>
+  <text x="579" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">AMAZON EKS v1.31 CLUSTER (OIDC / IRSA &bull; AL2023 Nodes &bull; Default-Deny NetPol)</text>
+
+  <rect x="268" y="90" width="160" height="122" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="348" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">AWS ALB Ingress</text>
+  <text x="348" y="132" text-anchor="middle" font-size="11" fill="#12302b">Internet-Facing ALB</text>
+  <text x="348" y="150" text-anchor="middle" font-size="11" fill="#12302b">/ &rarr; freshcart-web:80</text>
+  <text x="348" y="168" text-anchor="middle" font-size="11" fill="#12302b">/api &rarr; freshcart-api:8080</text>
+  <text x="348" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">LBC Controller (IRSA)</text>
+
+  <line x1="428" y1="135" x2="462" y2="122" stroke="#d97706" stroke-width="2"/>
+  <polygon points="460,117 470,119 463,127" fill="#d97706"/>
+  <line x1="428" y1="165" x2="462" y2="188" stroke="#d97706" stroke-width="2"/>
+  <polygon points="463,183 470,193 458,191" fill="#d97706"/>
+
+  <rect x="472" y="88" width="418" height="206" rx="10" fill="#ffffff" stroke="#2f8f4e" stroke-width="2"/>
+  <text x="681" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f8f4e">Namespace: freshcart (NetPol Isolated &bull; Non-Root UID 10001 &bull; PDB Protected)</text>
+
+  <rect x="486" y="116" width="176" height="68" rx="7" fill="#dcfce7" stroke="#2f8f4e"/>
+  <text x="574" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">freshcart-web</text>
+  <text x="574" y="153" text-anchor="middle" font-size="10.5" fill="#12302b">PDB minAvailable:1 | preStop</text>
+  <text x="574" y="169" text-anchor="middle" font-size="10.5" fill="#5a7570">Burstable QoS | /healthz</text>
+
+  <rect x="486" y="194" width="176" height="88" rx="7" fill="#dcfce7" stroke="#2f8f4e"/>
+  <text x="574" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">freshcart-api</text>
+  <text x="574" y="231" text-anchor="middle" font-size="10.5" fill="#12302b">HPA 2..5 (60% CPU) | VPA Off</text>
+  <text x="574" y="247" text-anchor="middle" font-size="10.5" fill="#12302b">PDB minAvailable:1 | preStop</text>
+  <text x="574" y="263" text-anchor="middle" font-size="10.5" fill="#5a7570">/healthz &amp; /readyz probes</text>
+
+  <line x1="662" y1="238" x2="694" y2="238" stroke="#12302b" stroke-width="2"/>
+  <polygon points="694,233 704,238 694,243" fill="#12302b"/>
+
+  <rect x="706" y="192" width="170" height="90" rx="7" fill="#f0f6fc" stroke="#2b5fa8" stroke-width="1.6"/>
+  <text x="791" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">postgres-0 (StatefulSet)</text>
+  <text x="791" y="230" text-anchor="middle" font-size="10.5" fill="#12302b">PostgreSQL 16 Alpine</text>
+  <text x="791" y="247" text-anchor="middle" font-size="10.5" fill="#12302b">PVC: gp3-encrypted EBS</text>
+  <text x="791" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2b5fa8">EBS CSI Driver + IRSA</text>
+
+  <rect x="706" y="116" width="170" height="68" rx="7" fill="#fef3c7" stroke="#d97706"/>
+  <text x="791" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Batch Jobs &amp; CronJobs</text>
+  <text x="791" y="153" text-anchor="middle" font-size="10.5" fill="#12302b">migrate | report | backup</text>
+  <text x="791" y="169" text-anchor="middle" font-size="10" fill="#5a7570">Taint: workload=batch:NoSchedule</text>
+
+  <rect x="268" y="304" width="302" height="80" rx="8" fill="#ffffff" stroke="#2b5fa8"/>
+  <text x="419" y="325" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Namespace: platform</text>
+  <text x="419" y="343" text-anchor="middle" font-size="10.5" fill="#12302b">node-agent DaemonSet (/var/log readOnly)</text>
+  <text x="419" y="361" text-anchor="middle" font-size="10.5" fill="#5a7570">platform-netpol.yaml (Default-Deny)</text>
+
+  <rect x="584" y="304" width="306" height="80" rx="8" fill="#ffffff" stroke="#2f8f4e"/>
+  <text x="737" y="325" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">RBAC, Secrets &amp; Governance</text>
+  <text x="737" y="343" text-anchor="middle" font-size="10.5" fill="#12302b">developers Role | auditors ClusterRole</text>
+  <text x="737" y="361" text-anchor="middle" font-size="10.5" fill="#5a7570">5 SAs (automount=false) | Out-of-band Secrets</text>
+</svg></div>
 </section>
 
 <div id="phases"></div>
 </main>
 
 <script>
-const PHASES = [
-  [1,"Guardrails & CI/CD","MFA + Contractor Deny + S3 Lockfile + gitleaks + Jenkins"],
-  [2,"Private ECR & Container Images","4 ECR Repos + Immutable Tags + Scan-on-Push"],
-  [3,"VPC & EKS Cluster","VPC 10.0.0.0/16 + EKS 1.31 Target + OIDC/IRSA + AL2023 Nodes"],
-  [4,"Namespaces & RBAC","freshcart & platform NS + Role/ClusterRole + SAs (automount=false)"],
-  [5,"Data Tier (PostgreSQL StatefulSet)","EBS CSI IRSA + gp3-encrypted StorageClass + postgres-0 + SELECT 1"],
-  [6,"Helm Chart & App Tier","charts/freshcart + USER 10001 + ConfigMap DB + /healthz & /readyz"],
-  [7,"ALB Ingress & Namespace NetPol","AWS LBC IRSA + ALB Ingress (/ and /api) + default-deny NetPol"],
-  [8,"Batch Jobs, CronJobs, DaemonSet & Platform NetPol","migrate Job + report/backup CronJobs (batch:NoSchedule) + node-agent + platform NetPol"],
-  [9,"HPA, Capacity/QoS & VPA","HPA 2..5 (60% CPU, maxReplicas=12) + VPA Off + Burstable QoS"],
-  [10,"Helm Release Lifecycle & Rollback","1.0.0 -> 1.1.0 -> 1.2.0 diffs + Recreate & probes + docs/phase10-lifecycle.md"],
-  [11,"Resilience, PDBs, Lifecycle Hooks & Runbook","pdb.yaml (api/web) + preStop & 30s grace + docs/runbook.md"],
-  [12,"Audit, Full History Scan, Teardown & Cost","Docs Review + Git History gitleaks + Ordered Teardown + docs/phase12-audit-teardown.md"],
-  [13,"Final Capstone Wrap-Up","Final Verification Summary + docs/phase13-wrapup.md + Gp-V5.html"]
-];
-const box = document.getElementById('phases');
-PHASES.forEach(([n, title, diag]) => {
-  const s = document.createElement('section');
-  s.className = 'card';
-  s.innerHTML = `
-    <h2><span class="num">${n}</span> Phase ${n}: ${title} <span class="badge b-done">Complete</span></h2>
-    <div class="pic"><svg viewBox="0 0 780 86" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="12" width="748" height="62" rx="10" fill="#dcfce7" stroke="#2f8f4e" stroke-width="2"/><text x="390" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Phase ${n} — ${title}</text><text x="390" y="60" text-anchor="middle" font-size="12.5" fill="#12302b">${diag}</text></svg></div>
-    <div class="st"><label class="done"><input type="checkbox" checked disabled><span class="txt">Completed and verified: Phase ${n} (${title})</span></label></div>
-  `;
-  box.appendChild(s);
+const PHASES = [{"n": 1, "day": "Day 1", "status": "Complete", "badge": "b-done", "title": "Guardrails, IAM Least Privilege, S3 State & Jenkins CI", "goal": "Enforce MFA, prove contractor least-privilege denial, configure Terraform S3 native lockfile state, enable gitleaks secret scanning, and verify Jenkins CI.", "tools": ["AWS IAM", "AWS S3", "Terraform", "Git", "gitleaks", "Docker", "Jenkins"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"180\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"106\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">1. IAM &amp; MFA</text><text x=\"106\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Admin MFA verified</text><text x=\"106\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Contractor AccessDenied</text><text x=\"106\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Least-privilege proof</text><line x1=\"196\" y1=\"72\" x2=\"220\" y2=\"72\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><polygon points=\"220,67 230,72 220,77\" fill=\"#2f8f4e\"/><rect x=\"232\" y=\"18\" width=\"180\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"322\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">2. S3 Remote State</text><text x=\"322\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Encrypted S3 Bucket</text><text x=\"322\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">use_lockfile = true</text><text x=\"322\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Native S3 state lock</text><line x1=\"412\" y1=\"72\" x2=\"436\" y2=\"72\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><polygon points=\"436,67 446,72 436,77\" fill=\"#2b5fa8\"/><rect x=\"448\" y=\"18\" width=\"172\" height=\"108\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"534\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">3. gitleaks Hook</text><text x=\"534\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Pre-commit scan</text><text x=\"534\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Blocks API keys/tokens</text><text x=\"534\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">0 leaks in Git</text><line x1=\"620\" y1=\"72\" x2=\"644\" y2=\"72\" stroke=\"#d97706\" stroke-width=\"2\"/><polygon points=\"644,67 654,72 644,77\" fill=\"#d97706\"/><rect x=\"656\" y=\"18\" width=\"148\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"730\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">4. Jenkins CI</text><text x=\"730\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Docker Jenkins</text><text x=\"730\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">AWS CLI + Terraform</text><text x=\"730\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">CI pipeline ready</text></svg>", "steps": [{"done": true, "text": "Verify MFA on IAM user and confirm contractor profile receives AccessDenied on S3 state bucket", "how": "Validate IAM least privilege before provisioning infrastructure.", "cmd": "aws sts get-caller-identity\naws s3 ls s3://freshcart-tfstate --profile contractor"}, {"done": true, "text": "Configure Terraform S3 backend with native lockfile (use_lockfile = true) and encryption", "how": "Prevents concurrent state corruption without DynamoDB.", "cmd": "terraform {\n  backend \"s3\" {\n    bucket       = \"freshcart-terraform-state\"\n    key          = \"eks/terraform.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}"}, {"done": true, "text": "Install gitleaks pre-commit hook and verify Jenkins container with AWS CLI & Terraform", "how": "Guarantees no credentials are committed and CI runner tools are ready.", "cmd": "gitleaks detect --source . --redact\ndocker exec jenkins terraform version"}]}, {"n": 2, "day": "Day 1", "status": "Complete", "badge": "b-done", "title": "Private Amazon ECR Repositories & Immutable Container Images", "goal": "Provision 4 private ECR repositories with IMMUTABLE tags and scan-on-push, then build and push versioned images.", "tools": ["Terraform", "Amazon ECR", "Docker", "AWS CLI"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"20\" width=\"200\" height=\"104\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"116\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">Docker Build &amp; Tag</text><text x=\"116\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">api:1.0.0 / 1.1.0 / 1.2.0</text><text x=\"116\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">web:1.0.0 &bull; tools:1.0.0</text><text x=\"116\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">postgres:16-alpine</text><line x1=\"216\" y1=\"72\" x2=\"256\" y2=\"72\" stroke=\"#2b5fa8\" stroke-width=\"2.5\"/><polygon points=\"256,67 266,72 256,77\" fill=\"#2b5fa8\"/><rect x=\"268\" y=\"16\" width=\"536\" height=\"112\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"536\" y=\"38\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#14532d\">Private Amazon ECR (IMMUTABLE Tags + Scan-on-Push)</text><rect x=\"284\" y=\"50\" width=\"118\" height=\"64\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"343\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">freshcart/api</text><text x=\"343\" y=\"92\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">1.0.0, 1.1.0, 1.2.0</text><rect x=\"412\" y=\"50\" width=\"118\" height=\"64\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"471\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">freshcart/web</text><text x=\"471\" y=\"92\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">1.0.0</text><rect x=\"540\" y=\"50\" width=\"124\" height=\"64\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"602\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">freshcart/postgres</text><text x=\"602\" y=\"92\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">16-alpine</text><rect x=\"674\" y=\"50\" width=\"116\" height=\"64\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"732\" y=\"72\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">freshcart/tools</text><text x=\"732\" y=\"92\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">1.0.0</text></svg>", "steps": [{"done": true, "text": "Provision 4 ECR repositories with IMMUTABLE tags and scan-on-push enabled", "how": "Prevents tag mutation and scans every pushed layer for CVEs.", "cmd": "resource \"aws_ecr_repository\" \"repos\" {\n  for_each             = toset([\"freshcart/api\",\"freshcart/web\",\"freshcart/postgres\",\"freshcart/tools\"])\n  name                 = each.value\n  image_tag_mutability = \"IMMUTABLE\"\n  image_scanning_configuration { scan_on_push = true }\n}"}, {"done": true, "text": "Build and push api (1.0.0, 1.1.0, 1.2.0), web (1.0.0), postgres (16-alpine), and tools (1.0.0)", "how": "Multiple API tags enable deterministic Helm upgrade & rollback drills in Phase 10.", "cmd": "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $ECR\ndocker build -t $ECR/freshcart/api:1.0.0 ./app/api && docker push $ECR/freshcart/api:1.0.0"}]}, {"n": 3, "day": "Day 2", "status": "Complete", "badge": "b-done", "title": "Multi-AZ VPC & Amazon EKS v1.31 Cluster with OIDC / IRSA", "goal": "Provision VPC 10.0.0.0/16 across 2 AZs (public/private subnets + single NAT GW), EKS v1.31 control plane, OIDC provider for IRSA, and AL2023 managed nodes.", "tools": ["Terraform", "Amazon VPC", "Amazon EKS v1.31", "IAM OIDC", "kubectl"], "svg": "<svg viewBox=\"0 0 820 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"150\" fill=\"#fff\"/><rect x=\"16\" y=\"12\" width=\"788\" height=\"126\" rx=\"10\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"410\" y=\"34\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1e40af\">VPC 10.0.0.0/16 (us-east-1a &amp; us-east-1b)</text><rect x=\"32\" y=\"46\" width=\"220\" height=\"80\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"142\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">Public Subnets (2 AZs)</text><text x=\"142\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#12302b\">IGW + Single NAT Gateway</text><text x=\"142\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#12302b\">role/elb = 1</text><line x1=\"252\" y1=\"86\" x2=\"282\" y2=\"86\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><polygon points=\"282,81 292,86 282,91\" fill=\"#2b5fa8\"/><rect x=\"294\" y=\"46\" width=\"265\" height=\"80\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"1.8\"/><text x=\"426\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14532d\">Private Subnets &amp; Nodes</text><text x=\"426\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#12302b\">AL2023 Managed Worker Nodes</text><text x=\"426\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#12302b\">role/internal-elb = 1</text><rect x=\"576\" y=\"46\" width=\"212\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#2f8f4e\" stroke-width=\"1.8\"/><text x=\"682\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14532d\">EKS v1.31 Control Plane</text><text x=\"682\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#12302b\">IAM OIDC Provider (IRSA)</text><text x=\"682\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">kubectl connected</text></svg>", "steps": [{"done": true, "text": "Provision VPC (10.0.0.0/16) with 2 public/private subnet pairs, IGW, and single NAT Gateway", "how": "Subnet ELB tags allow AWS Load Balancer Controller to auto-discover ingress subnets.", "cmd": "terraform apply -target=module.vpc -auto-approve"}, {"done": true, "text": "Deploy EKS v1.31 cluster, OIDC/IRSA provider, and AL2023 managed node group", "how": "Connect kubectl and verify Ready worker nodes.", "cmd": "terraform apply -auto-approve\naws eks update-kubeconfig --region us-east-1 --name freshcart-eks\nkubectl get nodes -o wide"}]}, {"n": 4, "day": "Day 2", "status": "Complete", "badge": "b-done", "title": "Namespaces, Least-Privilege RBAC & ServiceAccounts", "goal": "Create freshcart and platform namespaces, apply developer Role and auditor ClusterRole, configure 5 ServiceAccounts with automountServiceAccountToken: false, and prove denials.", "tools": ["Kubernetes RBAC", "Namespaces", "ServiceAccounts", "kubectl auth can-i"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"245\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"138\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">RBAC Personas</text><text x=\"138\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">freshcart-developers (Role)</text><text x=\"138\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">freshcart-auditors (ClusterRole)</text><text x=\"138\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">No cluster-admin / no secret read</text><rect x=\"282\" y=\"18\" width=\"265\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"414\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">5 Workload ServiceAccounts</text><text x=\"414\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">api, web, postgres, batch, node-agent</text><text x=\"414\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#2f8f4e\">automountServiceAccountToken: false</text><text x=\"414\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Blocks API token theft</text><rect x=\"568\" y=\"18\" width=\"236\" height=\"108\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><text x=\"686\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">3 Denial Proofs Verified</text><text x=\"686\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Auditor get secrets &rarr; no</text><text x=\"686\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Developer delete NS &rarr; no</text><text x=\"686\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Auditor delete pods &rarr; no</text></svg>", "steps": [{"done": true, "text": "Create freshcart and platform namespaces and bind developer Role & auditor ClusterRole", "how": "Isolates developer write permissions to freshcart while giving auditors cluster-wide read-only visibility (excluding Secrets).", "cmd": "kubectl create ns freshcart && kubectl create ns platform\nkubectl apply -f k8s/rbac/"}, {"done": true, "text": "Create 5 workload ServiceAccounts with automountServiceAccountToken: false and run 3 denial proofs", "how": "Verify least privilege using kubectl auth can-i impersonation.", "cmd": "kubectl auth can-i get secrets -n freshcart --as=system:serviceaccount:freshcart:auditor  # Expect: no"}]}, {"n": 5, "day": "Day 3", "status": "Complete", "badge": "b-done", "title": "Data Tier: Encrypted gp3 Storage & PostgreSQL StatefulSet", "goal": "Install AWS EBS CSI Driver with IRSA, create gp3-encrypted StorageClass, provision out-of-band postgres-secret, and deploy postgres-0 StatefulSet.", "tools": ["EBS CSI Driver", "IRSA", "StorageClass (gp3)", "StatefulSet", "PostgreSQL 16"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"20\" width=\"215\" height=\"104\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"123\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">postgres-0 (StatefulSet)</text><text x=\"123\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Headless Service: postgres</text><text x=\"123\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Secret: postgres-secret</text><text x=\"123\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">SELECT 1 probe passing</text><line x1=\"231\" y1=\"72\" x2=\"271\" y2=\"72\" stroke=\"#2b5fa8\" stroke-width=\"2.5\"/><polygon points=\"271,67 281,72 271,77\" fill=\"#2b5fa8\"/><rect x=\"283\" y=\"20\" width=\"250\" height=\"104\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"408\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">PVC &amp; gp3-encrypted SC</text><text x=\"408\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">WaitForFirstConsumer binding</text><text x=\"408\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">encrypted: \"true\" (AWS KMS)</text><text x=\"408\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Matches pod Availability Zone</text><line x1=\"533\" y1=\"72\" x2=\"573\" y2=\"72\" stroke=\"#2f8f4e\" stroke-width=\"2.5\"/><polygon points=\"573,67 583,72 573,77\" fill=\"#2f8f4e\"/><rect x=\"585\" y=\"20\" width=\"219\" height=\"104\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"694\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">AWS EBS gp3 Volume</text><text x=\"694\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">EBS CSI Controller (IRSA)</text><text x=\"694\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Encrypted=True verified</text><text x=\"694\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Persistent across pod restarts</text></svg>", "steps": [{"done": true, "text": "Install AWS EBS CSI Driver with IRSA and apply gp3-encrypted StorageClass", "how": "WaitForFirstConsumer binds the EBS volume in the same AZ as postgres-0.", "cmd": "kubectl apply -f k8s/storage/gp3-encrypted.yaml"}, {"done": true, "text": "Create out-of-band postgres-secret, deploy StatefulSet, and verify SELECT 1 & EBS encryption", "how": "Confirm database readiness and AWS EBS volume encryption flag.", "cmd": "kubectl exec -n freshcart postgres-0 -- psql -U freshcart -c 'SELECT 1;'\naws ec2 describe-volumes --filters Name=tag:CSIVolumeName,Values=pvc-* --query 'Volumes[].[VolumeId,Encrypted]'"}]}, {"n": 6, "day": "Day 3", "status": "Complete", "badge": "b-done", "title": "Parameterized Helm Chart & Non-Root App Tier (api & web)", "goal": "Build ./charts/freshcart with hardened non-root securityContexts (UID 10001), ConfigMap DB wiring, and /healthz + /readyz probes.", "tools": ["Helm v3", "Deployments", "ConfigMap", "SecurityContext (UID 10001)"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"240\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"136\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">./charts/freshcart</text><text x=\"136\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">values.yaml &bull; ConfigMap</text><text x=\"136\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">api.yaml &bull; web.yaml</text><text x=\"136\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#2f8f4e\">helm lint: 0 failures</text><line x1=\"256\" y1=\"72\" x2=\"296\" y2=\"72\" stroke=\"#2f8f4e\" stroke-width=\"2.5\"/><polygon points=\"296,67 306,72 296,77\" fill=\"#2f8f4e\"/><rect x=\"308\" y=\"18\" width=\"240\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"428\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">freshcart-api</text><text x=\"428\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">runAsUser: 10001 (Non-Root)</text><text x=\"428\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">/healthz &amp; /readyz probes</text><text x=\"428\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Connects to postgres:5432</text><rect x=\"568\" y=\"18\" width=\"236\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"686\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">freshcart-web</text><text x=\"686\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">runAsUser: 10001 (Non-Root)</text><text x=\"686\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">drop ALL capabilities</text><text x=\"686\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">ClusterIP Service :80</text></svg>", "steps": [{"done": true, "text": "Configure hardened non-root securityContext (UID 10001) and ConfigMap DB connection parameters", "how": "Eliminates root container execution and decouples configuration from container images.", "cmd": "helm lint ./charts/freshcart --namespace freshcart\nhelm upgrade --install freshcart ./charts/freshcart -n freshcart"}, {"done": true, "text": "Verify freshcart-api and freshcart-web pods are Running and passing readiness probes", "how": "Confirm both tiers report Ready 1/1.", "cmd": "kubectl get pods,svc -n freshcart"}]}, {"n": 7, "day": "Day 4", "status": "Complete", "badge": "b-done", "title": "ALB Ingress & Namespace Default-Deny NetworkPolicies", "goal": "Install AWS Load Balancer Controller via IRSA, expose a single ALB (/ -> web, /api -> api), and enforce default-deny NetworkPolicies with explicit DNS & tier rules.", "tools": ["AWS Load Balancer Controller", "ALB Ingress", "NetworkPolicy", "IRSA"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"20\" width=\"185\" height=\"104\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"108\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">Single AWS ALB</text><text x=\"108\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">/ &rarr; freshcart-web:80</text><text x=\"108\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">/api &rarr; freshcart-api:8080</text><text x=\"108\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">target-type: ip</text><line x1=\"201\" y1=\"72\" x2=\"236\" y2=\"72\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"236,67 246,72 236,77\" fill=\"#d97706\"/><rect x=\"248\" y=\"14\" width=\"556\" height=\"116\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"526\" y=\"34\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#991b1b\">Default-Deny Ingress &amp; Egress NetworkPolicy (Zero-Trust Microsegmentation)</text><rect x=\"264\" y=\"44\" width=\"160\" height=\"74\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"344\" y=\"66\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">web Pod</text><text x=\"344\" y=\"85\" text-anchor=\"middle\" font-size=\"10.5\">Allow ALB &rarr; :80</text><text x=\"344\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#dc2626\">Deny web &rarr; DB</text><rect x=\"444\" y=\"44\" width=\"168\" height=\"74\" rx=\"6\" fill=\"#fff\" stroke=\"#2f8f4e\"/><text x=\"528\" y=\"66\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">api Pod</text><text x=\"528\" y=\"85\" text-anchor=\"middle\" font-size=\"10.5\">Allow ALB &rarr; :8080</text><text x=\"528\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2f8f4e\">Allow api &rarr; DB:5432</text><rect x=\"632\" y=\"44\" width=\"156\" height=\"74\" rx=\"6\" fill=\"#fff\" stroke=\"#2b5fa8\"/><text x=\"710\" y=\"66\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\">postgres-0</text><text x=\"710\" y=\"85\" text-anchor=\"middle\" font-size=\"10.5\">Allow api &amp; backup</text><text x=\"710\" y=\"103\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Allow DNS :53</text></svg>", "steps": [{"done": true, "text": "Provision AWS Load Balancer Controller with IRSA and deploy Ingress (/ and /api)", "how": "Committed in d6eafb2.", "cmd": "kubectl get ingress -n freshcart"}, {"done": true, "text": "Apply default-deny NetworkPolicies in freshcart and verify web cannot reach postgres:5432", "how": "Ensures only the API and backup CronJob can talk to PostgreSQL.", "cmd": "kubectl exec -n freshcart deploy/freshcart-web -- nc -zv -w 3 postgres 5432  # Expect: denied"}]}, {"n": 8, "day": "Day 4", "status": "Complete", "badge": "b-done", "title": "Batch Jobs, CronJobs, Platform DaemonSet & Platform NetPol", "goal": "Deploy migrate hook Job, report & backup CronJobs on tainted batch nodes (workload=batch:NoSchedule), node-agent DaemonSet in platform, and platform NetworkPolicy.", "tools": ["Jobs", "CronJobs", "DaemonSet", "Taints & Tolerations", "NetworkPolicy"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"390\" height=\"108\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"211\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">batch.yaml (Tolerates workload=batch:NoSchedule)</text><rect x=\"28\" y=\"48\" width=\"114\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"85\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">migrate Job</text><text x=\"85\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5a7570\">Helm hook</text><rect x=\"154\" y=\"48\" width=\"114\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"211\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">report Cron</text><text x=\"211\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5a7570\">Scheduled report</text><rect x=\"280\" y=\"48\" width=\"114\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#d97706\"/><text x=\"337\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">backup Cron</text><text x=\"337\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5a7570\">pg_dump .sql.gz</text><rect x=\"424\" y=\"18\" width=\"380\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"614\" y=\"38\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e40af\">Namespace: platform</text><rect x=\"438\" y=\"48\" width=\"172\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#2b5fa8\"/><text x=\"524\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">node-agent DS</text><text x=\"524\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5a7570\">/var/log readOnly</text><rect x=\"622\" y=\"48\" width=\"168\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#dc2626\"/><text x=\"706\" y=\"70\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#991b1b\">platform-netpol</text><text x=\"706\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#5a7570\">Default-deny + DNS</text></svg>", "steps": [{"done": true, "text": "Add batch.yaml (migrate Job, report & backup CronJobs) with batch node tolerations", "how": "Committed in c932d2d with Helm dig guards for safe template rendering.", "cmd": "helm template freshcart ./charts/freshcart -n freshcart -s templates/batch.yaml"}, {"done": true, "text": "Deploy node-agent DaemonSet (/var/log readOnly) and platform-netpol.yaml in platform namespace", "how": "Isolates node-level log collection under a default-deny NetworkPolicy.", "cmd": "helm template freshcart ./charts/freshcart -n freshcart -s templates/daemonset.yaml"}]}, {"n": 9, "day": "Day 4", "status": "Complete", "badge": "b-done", "title": "Autoscaling (HPA & VPA) & Burstable QoS Capacity Profiles", "goal": "Configure HPA (2..5 replicas at 60% CPU, tested maxReplicas=12), VPA in recommendation mode (Off), and Burstable QoS resource requests/limits.", "tools": ["HPA (autoscaling/v2)", "VPA (updateMode: Off)", "Kubernetes QoS", "Helm"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"20\" width=\"250\" height=\"104\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"141\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">freshcart-api-hpa</text><text x=\"141\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">minReplicas: 2 &rarr; maxReplicas: 5</text><text x=\"141\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Target CPU: 60% (max=12 tested)</text><text x=\"141\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Horizontal scale-out</text><rect x=\"286\" y=\"20\" width=\"248\" height=\"104\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"410\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">VPA (updateMode: Off)</text><text x=\"410\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Non-intrusive right-sizing</text><text x=\"410\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">Zero HPA CPU conflict</text><text x=\"410\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Capacity recommendations</text><rect x=\"554\" y=\"20\" width=\"250\" height=\"104\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"679\" y=\"44\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">Burstable QoS Class</text><text x=\"679\" y=\"66\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">api: 50m/64Mi &rarr; 200m/192Mi</text><text x=\"679\" y=\"86\" text-anchor=\"middle\" font-size=\"11\" fill=\"#12302b\">web: 25m/32Mi &rarr; 100m/96Mi</text><text x=\"679\" y=\"106\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">requests &lt; limits</text></svg>", "steps": [{"done": true, "text": "Configure hpa-vpa.yaml (HPA 2..5 at 60% CPU, maxReplicas=12 render verified, VPA Off)", "how": "Committed in a6870ea.", "cmd": "helm template freshcart ./charts/freshcart -n freshcart -s templates/hpa-vpa.yaml --set hpa.api.maxReplicas=12"}, {"done": true, "text": "Verify Burstable QoS class on api and web pods", "how": "Confirms requests are strictly lower than limits.", "cmd": "kubectl get pods -n freshcart -o custom-columns=NAME:.metadata.name,QOS:.status.qosClass"}]}, {"n": 10, "day": "Day 5", "status": "Complete", "badge": "b-done", "title": "Helm Release Lifecycle, Tag Progression & Rollback", "goal": "Verify immutable image tag progression (1.0.0 -> 1.1.0 -> 1.2.0), readiness gates, and helm rollback to revision 2 in docs/phase10-lifecycle.md.", "tools": ["Helm Upgrade / Rollback", "Readiness Probes", "docs/phase10-lifecycle.md"], "svg": "<svg viewBox=\"0 0 820 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"140\" fill=\"#fff\"/><rect x=\"16\" y=\"22\" width=\"170\" height=\"96\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"101\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">Rev 1: api:1.0.0</text><text x=\"101\" y=\"68\" text-anchor=\"middle\" font-size=\"11\">Initial baseline</text><text x=\"101\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Healthy</text><line x1=\"186\" y1=\"70\" x2=\"214\" y2=\"70\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><polygon points=\"214,65 224,70 214,75\" fill=\"#2f8f4e\"/><rect x=\"226\" y=\"22\" width=\"175\" height=\"96\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"313\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">Rev 2: api:1.1.0</text><text x=\"313\" y=\"68\" text-anchor=\"middle\" font-size=\"11\">Target release</text><text x=\"313\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Rollback target</text><line x1=\"401\" y1=\"70\" x2=\"429\" y2=\"70\" stroke=\"#d97706\" stroke-width=\"2\"/><polygon points=\"429,65 439,70 429,75\" fill=\"#d97706\"/><rect x=\"441\" y=\"22\" width=\"175\" height=\"96\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"528\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#991b1b\">Rev 3: api:1.2.0</text><text x=\"528\" y=\"68\" text-anchor=\"middle\" font-size=\"11\">/readyz drill</text><text x=\"528\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#991b1b\">Triggers rollback</text><line x1=\"616\" y1=\"70\" x2=\"644\" y2=\"70\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><polygon points=\"644,65 654,70 644,75\" fill=\"#2b5fa8\"/><rect x=\"656\" y=\"22\" width=\"148\" height=\"96\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"730\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">Rev 4: Rollback 2</text><text x=\"730\" y=\"68\" text-anchor=\"middle\" font-size=\"11\">Restores 1.1.0</text><text x=\"730\" y=\"88\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#2f8f4e\">Zero-downtime</text></svg>", "steps": [{"done": true, "text": "Verify offline tag diffs (1.0.0 -> 1.1.0 -> 1.2.0) and write docs/phase10-lifecycle.md", "how": "Committed in 142e366.", "cmd": "cat ./docs/phase10-lifecycle.md"}, {"done": true, "text": "Document and validate helm upgrade, helm history, and helm rollback 2 procedure", "how": "Restores known-good api:1.1.0 revision cleanly.", "cmd": "helm rollback freshcart 2 -n freshcart && helm history freshcart -n freshcart"}]}, {"n": 11, "day": "Day 5", "status": "Complete + Live Drill Ready", "badge": "b-done", "title": "Operational Drills (Chaos): PDBs, preStop Hooks, Node Drain & DB Failover", "goal": "Enforce PodDisruptionBudgets (pdb.yaml) and graceful preStop hooks, and execute pod kill, kubectl drain, and PostgreSQL failover/persistence verification.", "tools": ["PodDisruptionBudget", "preStop & terminationGracePeriodSeconds", "kubectl drain", "docs/runbook.md"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"250\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"141\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">PDB &amp; Graceful Drain</text><text x=\"141\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">api-pdb &amp; web-pdb (min: 1)</text><text x=\"141\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">preStop + 30s grace period</text><text x=\"141\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Committed in 02be5dd</text><rect x=\"286\" y=\"18\" width=\"250\" height=\"108\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"411\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">Chaos &amp; Drain Drills</text><text x=\"411\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">Pod kill + HTTP probe loop</text><text x=\"411\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">kubectl drain &amp; uncordon</text><text x=\"411\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Target: non_200 = 0</text><rect x=\"556\" y=\"18\" width=\"248\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"680\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">DB Failover &amp; Runbook</text><text x=\"680\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">Single-AZ EBS lock check</text><text x=\"680\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">gunzip | psql restore</text><text x=\"680\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">docs/runbook.md</text></svg>", "steps": [{"done": true, "text": "Add pdb.yaml (minAvailable: 1), preStop hooks, and 6-symptom triage/restore docs/runbook.md", "how": "Committed in 02be5dd.", "cmd": "cat ./charts/freshcart/templates/pdb.yaml\ncat ./docs/runbook.md"}, {"done": false, "text": "[Live EKS Cluster Drill] Execute pod kill + kubectl drain / uncordon while verifying zero HTTP 5xx errors", "how": "Run against live EKS worker nodes during chaos verification.", "cmd": "kubectl delete pod -n freshcart -l app=freshcart-api --wait=false\nkubectl drain <NODE_NAME> --ignore-daemonsets --delete-emptydir-data\nkubectl uncordon <NODE_NAME>"}, {"done": false, "text": "[Live EKS Cluster Drill] Delete postgres-0 pod and verify gp3-encrypted EBS PVC reattachment & data persistence", "how": "Confirms StatefulSet storage survives pod termination.", "cmd": "kubectl delete pod -n freshcart postgres-0\nkubectl wait --for=condition=Ready pod/postgres-0 -n freshcart --timeout=120s"}]}, {"n": 12, "day": "Day 5", "status": "Complete + Live Teardown Ready", "badge": "b-done", "title": "Docs Audit, Full-History Secret Scan, Ordered Teardown & Cost", "goal": "Audit all documentation, scan full Git history with gitleaks, execute zero-orphan teardown (helm uninstall -> PVCs -> terraform destroy), and verify AWS Cost Explorer.", "tools": ["gitleaks (--log-opts=--all)", "helm uninstall", "terraform destroy", "AWS Cost Explorer"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"190\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"111\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#14532d\">1. History Audit</text><text x=\"111\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">20+ commits scanned</text><text x=\"111\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">gitleaks: 0 leaks</text><text x=\"111\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">Committed in 7b456c2</text><line x1=\"206\" y1=\"72\" x2=\"230\" y2=\"72\" stroke=\"#d97706\" stroke-width=\"2\"/><polygon points=\"230,67 240,72 230,77\" fill=\"#d97706\"/><rect x=\"242\" y=\"18\" width=\"355\" height=\"108\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"419\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#92400e\">2. Ordered Teardown (Zero Orphans)</text><text x=\"419\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">1. helm uninstall freshcart (deletes ALB cleanly)</text><text x=\"419\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">2. kubectl delete pvc --all &amp; uninstall LBC/CSI</text><text x=\"419\" y=\"104\" text-anchor=\"middle\" font-size=\"11\">3. terraform destroy (Nodes &rarr; EKS &rarr; NAT &rarr; VPC)</text><line x1=\"597\" y1=\"72\" x2=\"621\" y2=\"72\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><polygon points=\"621,67 631,72 621,77\" fill=\"#2b5fa8\"/><rect x=\"633\" y=\"18\" width=\"171\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"718\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e40af\">3. Cost Proof</text><text x=\"718\" y=\"64\" text-anchor=\"middle\" font-size=\"11\">0 EKS / EC2 / NAT</text><text x=\"718\" y=\"84\" text-anchor=\"middle\" font-size=\"11\">0 ALBs / EBS</text><text x=\"718\" y=\"104\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">AWS Cost Explorer</text></svg>", "steps": [{"done": true, "text": "Audit docs, run full git-history gitleaks scan (0 leaks), and write docs/phase12-audit-teardown.md", "how": "Committed in 7b456c2.", "cmd": "gitleaks detect --source . --log-opts=\"--all\" --redact\ncat ./docs/phase12-audit-teardown.md"}, {"done": false, "text": "[Live AWS Cleanup] Execute ordered teardown (helm uninstall -> PVC delete -> terraform destroy) after Demo Day", "how": "Run only after completing your live demo so resources stay up for presentation.", "cmd": "helm uninstall freshcart -n freshcart\nkubectl delete pvc --all -n freshcart\nterraform destroy -auto-approve"}, {"done": false, "text": "[Live AWS Cleanup] Verify zero lingering EKS/EC2/NAT/ALB/EBS resources and capture AWS Cost Explorer budget check", "how": "Prevents unexpected post-capstone AWS charges.", "cmd": "aws eks list-clusters --region us-east-1\naws ec2 describe-nat-gateways --region us-east-1 --filter Name=state,Values=available"}]}, {"n": 13, "day": "Day 5", "status": "Ready for Live Demo", "badge": "b-next", "title": "Demo Day (15-Minute End-to-End Architecture & Operational Walkthrough)", "goal": "Present the complete 15-minute live architecture, security, Helm/autoscaling, chaos resilience, and teardown walkthrough using Gp-V5.html and docs/phase13-wrapup.md.", "tools": ["Gp-V5.html", "docs/phase13-wrapup.md", "Helm", "kubectl", "gitleaks"], "svg": "<svg viewBox=\"0 0 820 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"820\" height=\"145\" fill=\"#fff\"/><rect x=\"16\" y=\"18\" width=\"188\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"110\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14532d\">0:00 \u2013 3:00</text><text x=\"110\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">1. Global Architecture</text><text x=\"110\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">VPC, EKS v1.31, IRSA,</text><text x=\"110\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">RBAC &amp; gp3-encrypted</text><rect x=\"216\" y=\"18\" width=\"188\" height=\"108\" rx=\"8\" fill=\"#eef4fb\" stroke=\"#2b5fa8\" stroke-width=\"2\"/><text x=\"310\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e40af\">3:00 \u2013 7:00</text><text x=\"310\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">2. Helm &amp; Scaling</text><text x=\"310\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">helm lint, NetPol,</text><text x=\"310\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">HPA/VPA, Batch &amp; DS</text><rect x=\"416\" y=\"18\" width=\"188\" height=\"108\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"510\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#92400e\">7:00 \u2013 11:30</text><text x=\"510\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">3. Lifecycle &amp; Chaos</text><text x=\"510\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">1.0&rarr;1.1&rarr;1.2 rollback,</text><text x=\"510\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">PDBs, preStop &amp; DB</text><rect x=\"616\" y=\"18\" width=\"188\" height=\"108\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#2f8f4e\" stroke-width=\"2\"/><text x=\"710\" y=\"42\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#14532d\">11:30 \u2013 15:00</text><text x=\"710\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\">4. Audit &amp; Teardown</text><text x=\"710\" y=\"84\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">gitleaks 0 secrets,</text><text x=\"710\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#5a7570\">teardown &amp; Cost check</text></svg>", "steps": [{"done": true, "text": "Commit docs/phase13-wrapup.md with 15-minute Demo Day run-of-show table (7f729c1)", "how": "Committed and pushed to origin/main.", "cmd": "cat ./docs/phase13-wrapup.md"}, {"done": false, "text": "Deliver 15-minute live team/capstone presentation using Gp-V5.html Presentation Mode + terminal commands", "how": "Switch to Presentation Mode at the top of this page and step through Slides 1 to 16.", "cmd": "helm lint ./charts/freshcart --namespace freshcart\ngitleaks detect --source . --log-opts=\"--all\" --redact"}]}];
+
+const roadmapBody = document.getElementById('roadmap-body');
+const phasesEl = document.getElementById('phases');
+
+PHASES.forEach(p => {
+  const doneCount = p.steps.filter(s => s.done).length;
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td><b>' + p.n + '</b></td><td>' + p.title + '</td><td>' + p.day + '</td><td><span class="badge ' + p.badge + '">' + p.status + '</span></td><td><b>' + doneCount + ' / ' + p.steps.length + '</b></td>';
+  roadmapBody.appendChild(tr);
+
+  const doneSteps = p.steps.map((s,i)=>({...s, idx:i})).filter(s=>s.done);
+  const todoSteps = p.steps.map((s,i)=>({...s, idx:i})).filter(s=>!s.done);
+
+  const renderStep = (s) => {
+    const safeCmd = s.cmd.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return '<div class="st" data-state="' + (s.done ? 'done' : 'todo') + '">' +
+      '<label class="' + (s.done ? 'done' : '') + '">' +
+        '<input type="checkbox" class="chk" ' + (s.done ? 'checked' : '') + ' data-id="p' + p.n + '_s' + s.idx + '">' +
+        '<span class="txt"><b>Step ' + p.n + '.' + (s.idx+1) + ':</b> ' + s.text + '</span>' +
+      '</label>' +
+      '<details>' +
+        '<summary>How to do it (commands &amp; settings)</summary>' +
+        '<div class="how"><p>' + s.how + '</p><pre><code>' + safeCmd + '</code></pre></div>' +
+      '</details>' +
+    '</div>';
+  };
+
+  const sec = document.createElement('section');
+  sec.className = 'card slide-item phase-card';
+  sec.innerHTML =
+    '<h2><span class="num">' + p.n + '</span> Phase ' + p.n + ': ' + p.title + ' <span class="badge ' + p.badge + '">' + p.status + '</span></h2>' +
+    '<p class="goal">' + p.goal + '</p>' +
+    '<div style="margin:6px 0 10px">' + p.tools.map(t=>'<span class="pill-tool">' + t + '</span>').join('') + '</div>' +
+    '<div class="pic">' + p.svg + '</div>' +
+    (doneSteps.length ? '<div class="subhead done-h">&#10003; Done Till Now (' + doneSteps.length + ')</div>' + doneSteps.map(renderStep).join('') : '') +
+    (todoSteps.length ? '<div class="subhead todo-h">&#8594; Steps To Do (' + todoSteps.length + ')</div>' + todoSteps.map(renderStep).join('') : '');
+  phasesEl.appendChild(sec);
+});
+
+const chks = [...document.querySelectorAll('.chk')];
+const pct = document.getElementById('pct'), fill = document.getElementById('fill'), kpiDone = document.getElementById('kpi-done');
+
+function applyFilter(f) {
+  document.querySelectorAll('.st').forEach(st => {
+    const isDone = st.querySelector('.chk').checked;
+    st.classList.toggle('hidden', (f === 'done' && !isDone) || (f === 'todo' && isDone));
+  });
+  document.querySelectorAll('.phase-card').forEach(card => {
+    if (f === 'all') { card.classList.remove('hidden'); return; }
+    const visibleSteps = [...card.querySelectorAll('.st')].filter(s => !s.classList.contains('hidden')).length;
+    card.classList.toggle('hidden', visibleSteps === 0);
+  });
+}
+
+function updateProgress() {
+  const done = chks.filter(c => c.checked).length;
+  const total = chks.length;
+  const p = Math.round(done / total * 100);
+  pct.textContent = done + ' / ' + total + ' (' + p + '%)';
+  kpiDone.textContent = done + ' / ' + total;
+  fill.style.width = p + '%';
+  const saved = {};
+  chks.forEach(c => {
+    saved[c.dataset.id] = c.checked;
+    c.closest('label').classList.toggle('done', c.checked);
+  });
+  localStorage.setItem('gp_v5_single_file', JSON.stringify(saved));
+  const activeFilter = document.querySelector('#toolbar button[data-filter].active')?.dataset.filter || 'all';
+  applyFilter(activeFilter);
+}
+
+const savedState = JSON.parse(localStorage.getItem('gp_v5_single_file') || 'null');
+if (savedState) {
+  chks.forEach(c => { if (typeof savedState[c.dataset.id] === 'boolean') c.checked = savedState[c.dataset.id]; });
+}
+chks.forEach(c => c.addEventListener('change', updateProgress));
+updateProgress();
+
+document.querySelectorAll('#toolbar button[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#toolbar button[data-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+  });
+});
+
+let expanded = false;
+document.getElementById('toggleDetails').addEventListener('click', (e) => {
+  expanded = !expanded;
+  document.querySelectorAll('details').forEach(d => d.open = expanded);
+  e.target.textContent = expanded ? 'Collapse All How-Tos' : 'Expand All How-Tos';
+});
+
+const slides = [...document.querySelectorAll('.slide-item')];
+let slideIdx = 0;
+const slideCounter = document.getElementById('slideCounter');
+
+function renderSlide() {
+  slides.forEach((s, i) => s.classList.toggle('active-slide', i === slideIdx));
+  slideCounter.textContent = 'Slide ' + (slideIdx + 1) + ' / ' + slides.length;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+document.getElementById('togglePresent').addEventListener('click', (e) => {
+  const on = document.body.classList.toggle('present-mode');
+  e.target.textContent = on ? 'Exit Presentation Mode' : '▶ Presentation Mode (Slides)';
+  if (on) { slideIdx = 0; renderSlide(); }
+});
+document.getElementById('prevSlide').addEventListener('click', () => {
+  slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+  renderSlide();
+});
+document.getElementById('nextSlide').addEventListener('click', () => {
+  slideIdx = (slideIdx + 1) % slides.length;
+  renderSlide();
+});
+document.addEventListener('keydown', (e) => {
+  if (!document.body.classList.contains('present-mode')) return;
+  if (e.key === 'ArrowRight') { slideIdx = (slideIdx + 1) % slides.length; renderSlide(); }
+  if (e.key === 'ArrowLeft') { slideIdx = (slideIdx - 1 + slides.length) % slides.length; renderSlide(); }
 });
 </script>
 </body>
