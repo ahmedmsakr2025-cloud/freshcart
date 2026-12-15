@@ -1,0 +1,8 @@
+# Phase 13 — FreshCart EKS & Helm Capstone Wrap-Up
+
+## Capstone Summary (Phases 1–13 Complete)
+- **Guardrails & CI/CD (Phase 1)**: MFA enforcement, least-privilege/contractor denial checks, S3 lockfile state, `gitleaks` secret scanning, and Jenkins pipeline integration.
+- **Container Registry & Cluster (Phases 2–3)**: Private ECR repositories with immutable tags and scan-on-push, VPC (`10.0.0.0/16`, 2 AZs, single NAT), EKS v1.31 target setup, OIDC/IRSA, and managed AL2023 worker nodes.
+- **Namespaces, RBAC, Data & Helm (Phases 4–6)**: `freshcart` and `platform` namespaces, developer/auditor RBAC, non-root ServiceAccounts (`automountServiceAccountToken: false`), `gp3-encrypted` EBS storage for PostgreSQL, and parameterized `./charts/freshcart` Helm chart with `/healthz` and `/readyz` probes.
+- **Ingress, NetworkPolicies, Batch & Scaling (Phases 7–9)**: AWS Load Balancer Controller IRSA & Ingress (`/` and `/api`), `freshcart` and `platform` default-deny NetworkPolicies, `migrate` hook Job, `report` and `backup` CronJobs (`workload=batch:NoSchedule`), `node-agent` DaemonSet, HPA (`2..5` replicas at 60% CPU; verified `maxReplicas=12` render), VPA (`updateMode: "Off"`), and `Burstable` QoS profiles.
+- **Lifecycle, Resilience, Audit & Teardown (Phases 10–12)**: Tag progression (`1.0.0` -> `1.1.0` -> `1.2.0`) and rollback runbook (`docs/phase10-lifecycle.md`), `PodDisruptionBudgets` (`freshcart-api-pdb`, `freshcart-web-pdb`), graceful `preStop` and `terminationGracePeriodSeconds` lifecycle hooks, triage/restore runbook (`docs/runbook.md`), full git-history `gitleaks` scan (`no leaks found`), and ordered teardown/cost verification (`docs/phase12-audit-teardown.md`).

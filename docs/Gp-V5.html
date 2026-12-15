@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshCart on EKS — Final Capstone Guide (Gp-V5 — 13/13 Complete)</title>
+<style>
+:root{--bg:#f1f5f3;--card:#fff;--ink:#12302b;--mute:#5a7570;--line:#d3dfdb;--leaf:#2f8f4e;--blue:#2b5fa8;--soft:#e4eee9;--green-bg:#dcfce7;--green-ink:#14532d}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1f1c;--card:#16302b;--ink:#e6f1ee;--mute:#9bb5af;--line:#2c4a44;--leaf:#5cc27c;--blue:#7fa8e6;--soft:#1d3b35;--green-bg:#143824;--green-ink:#86efac}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.head-row{max-width:960px;margin:0 auto}
+.bar{height:9px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--leaf),#38a169);transition:width .3s}
+header b{font-size:15px}header span{float:right;font-size:14px;color:var(--mute);font-weight:600}
+main{max-width:960px;margin:0 auto;padding:18px 14px 70px}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.2;margin:6px 0 8px}
+h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+.pic{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0 14px}
+.pic svg{display:block;width:100%;min-width:720px;height:auto}
+.grid-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .val{font-size:22px;font-weight:800;line-height:1.2;color:var(--ink)}
+.kpi .lbl{font-size:13px;color:var(--mute);margin-top:2px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;vertical-align:middle}
+.b-done{background:var(--green-bg);color:var(--green-ink)}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--leaf);color:#fff;font-weight:700;font-size:15px;flex:0 0 auto}
+@media (prefers-color-scheme:dark){.num{color:#0e1f1c}}
+.st{border-top:1px solid var(--line);padding:7px 0}.st:first-of-type{border-top:0}
+label{display:flex;gap:10px;align-items:flex-start;padding:4px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--leaf);flex:0 0 auto}
+label.done span.txt{opacity:.65;text-decoration:line-through}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font:13px ui-monospace,Menlo,Consolas,monospace}
+table.roadmap{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.roadmap th,table.roadmap td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+table.roadmap th{color:var(--mute);font-size:12.5px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <b>FreshCart on EKS — Final Capstone Guide (Gp-V5)</b><span id="pct">13 / 13 (100%)</span>
+    <div class="bar"><i id="fill" style="width:100%"></i></div>
+  </div>
+</header>
+<main>
+<h1>FreshCart on EKS: Final Capstone Guide (Gp-V5)</h1>
+<p class="mute">Completed all <b>13 Phases</b> on <code>main</code> (<code>origin/main</code>), with <code>helm lint</code> passing (0 chart failures), full-history <code>gitleaks</code> passing, and runbooks in <code>docs/</code>.</p>
+
+<section class="card">
+  <h2>Capstone Completion Summary <span class="badge b-done">13 / 13 Complete (100%)</span></h2>
+  <div class="grid-kpi">
+    <div class="kpi"><div class="val" id="kpi-done">13 / 13</div><div class="lbl">Phases Completed</div></div>
+    <div class="kpi"><div class="val">7b456c2+</div><div class="lbl">Main Branch State</div></div>
+    <div class="kpi"><div class="val">0 Failed</div><div class="lbl">Helm Chart Lint</div></div>
+    <div class="kpi"><div class="val">0 Leaks</div><div class="lbl">Full-History gitleaks</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Master Roadmap Overview (Phases 1–13)</h2>
+  <table class="roadmap">
+    <thead><tr><th>#</th><th>Phase</th><th>Status</th><th>Deliverables</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Guardrails &amp; CI/CD</td><td><span class="badge b-done">Complete</span></td><td>MFA, contractor denial, S3 lockfile, gitleaks, Jenkins</td></tr>
+      <tr><td>2</td><td>Private ECR &amp; Images</td><td><span class="badge b-done">Complete</span></td><td>4 ECR repos, immutable tags, scan-on-push</td></tr>
+      <tr><td>3</td><td>VPC &amp; EKS Cluster</td><td><span class="badge b-done">Complete</span></td><td>VPC 10.0.0.0/16, EKS 1.31 target, OIDC/IRSA, AL2023 nodes</td></tr>
+      <tr><td>4</td><td>Namespaces &amp; RBAC</td><td><span class="badge b-done">Complete</span></td><td><code>freshcart</code> &amp; <code>platform</code>, Role/ClusterRole, SAs</td></tr>
+      <tr><td>5</td><td>PostgreSQL StatefulSet</td><td><span class="badge b-done">Complete</span></td><td>EBS CSI, <code>gp3-encrypted</code>, <code>postgres-secret</code>, <code>SELECT 1</code></td></tr>
+      <tr><td>6</td><td>Helm Chart &amp; App Tier</td><td><span class="badge b-done">Complete</span></td><td><code>charts/freshcart</code>, non-root USER 10001, probes</td></tr>
+      <tr><td>7</td><td>ALB Ingress &amp; NetPol</td><td><span class="badge b-done">Complete</span></td><td>LBC IRSA, ALB <code>/</code> &amp; <code>/api</code>, default-deny NetPol</td></tr>
+      <tr><td>8</td><td>Batch, DaemonSet &amp; Platform NetPol</td><td><span class="badge b-done">Complete</span></td><td><code>c932d2d</code> — <code>batch.yaml</code>, <code>daemonset.yaml</code>, <code>platform-netpol.yaml</code></td></tr>
+      <tr><td>9</td><td>HPA, Capacity/QoS &amp; VPA</td><td><span class="badge b-done">Complete</span></td><td><code>a6870ea</code> — <code>hpa-vpa.yaml</code>, <code>maxReplicas=12</code>, <code>Burstable</code> QoS</td></tr>
+      <tr><td>10</td><td>Helm Lifecycle &amp; Rollback</td><td><span class="badge b-done">Complete</span></td><td><code>142e366</code> — tag diffs, probes, <code>docs/phase10-lifecycle.md</code></td></tr>
+      <tr><td>11</td><td>Resilience, PDBs &amp; Runbook</td><td><span class="badge b-done">Complete</span></td><td><code>02be5dd</code> — <code>pdb.yaml</code>, <code>preStop</code>, <code>docs/runbook.md</code></td></tr>
+      <tr><td>12</td><td>Audit, History Scan, Teardown &amp; Cost</td><td><span class="badge b-done">Complete</span></td><td><code>7b456c2</code> — docs audit, full-history gitleaks, <code>docs/phase12-audit-teardown.md</code></td></tr>
+      <tr><td>13</td><td>Final Capstone Wrap-Up</td><td><span class="badge b-done">Complete</span></td><td><code>docs/phase13-wrapup.md</code> &amp; final <code>Gp-V5.html</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div id="phases"></div>
+</main>
+
+<script>
+const PHASES = [
+  [1,"Guardrails & CI/CD","MFA + Contractor Deny + S3 Lockfile + gitleaks + Jenkins"],
+  [2,"Private ECR & Container Images","4 ECR Repos + Immutable Tags + Scan-on-Push"],
+  [3,"VPC & EKS Cluster","VPC 10.0.0.0/16 + EKS 1.31 Target + OIDC/IRSA + AL2023 Nodes"],
+  [4,"Namespaces & RBAC","freshcart & platform NS + Role/ClusterRole + SAs (automount=false)"],
+  [5,"Data Tier (PostgreSQL StatefulSet)","EBS CSI IRSA + gp3-encrypted StorageClass + postgres-0 + SELECT 1"],
+  [6,"Helm Chart & App Tier","charts/freshcart + USER 10001 + ConfigMap DB + /healthz & /readyz"],
+  [7,"ALB Ingress & Namespace NetPol","AWS LBC IRSA + ALB Ingress (/ and /api) + default-deny NetPol"],
+  [8,"Batch Jobs, CronJobs, DaemonSet & Platform NetPol","migrate Job + report/backup CronJobs (batch:NoSchedule) + node-agent + platform NetPol"],
+  [9,"HPA, Capacity/QoS & VPA","HPA 2..5 (60% CPU, maxReplicas=12) + VPA Off + Burstable QoS"],
+  [10,"Helm Release Lifecycle & Rollback","1.0.0 -> 1.1.0 -> 1.2.0 diffs + Recreate & probes + docs/phase10-lifecycle.md"],
+  [11,"Resilience, PDBs, Lifecycle Hooks & Runbook","pdb.yaml (api/web) + preStop & 30s grace + docs/runbook.md"],
+  [12,"Audit, Full History Scan, Teardown & Cost","Docs Review + Git History gitleaks + Ordered Teardown + docs/phase12-audit-teardown.md"],
+  [13,"Final Capstone Wrap-Up","Final Verification Summary + docs/phase13-wrapup.md + Gp-V5.html"]
+];
+const box = document.getElementById('phases');
+PHASES.forEach(([n, title, diag]) => {
+  const s = document.createElement('section');
+  s.className = 'card';
+  s.innerHTML = `
+    <h2><span class="num">${n}</span> Phase ${n}: ${title} <span class="badge b-done">Complete</span></h2>
+    <div class="pic"><svg viewBox="0 0 780 86" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="12" width="748" height="62" rx="10" fill="#dcfce7" stroke="#2f8f4e" stroke-width="2"/><text x="390" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Phase ${n} — ${title}</text><text x="390" y="60" text-anchor="middle" font-size="12.5" fill="#12302b">${diag}</text></svg></div>
+    <div class="st"><label class="done"><input type="checkbox" checked disabled><span class="txt">Completed and verified: Phase ${n} (${title})</span></label></div>
+  `;
+  box.appendChild(s);
+});
+</script>
+</body>
+</html>
